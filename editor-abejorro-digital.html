@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor Pro - Abejorro Digital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="icon" href="assets/ui/LOGOTIPO%20ABEJORRO%20DIGITAL.ico" type="image/x-icon">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <header class="editor-header center-align">
+        <div class="container">
+            <h3>✒️ Editor de Bitácora</h3>
+            <p>Para una escritura elegante y profesional.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="row">
+            <div class="col s12 main-card">
+                <!-- Data Fields -->
+                <div class="row" style="margin-bottom: 0;">
+                    <div class="input-field col s12 m2">
+                        <input id="entry-id" type="number" value="25">
+                        <label for="entry-id" class="active">ID</label>
+                    </div>
+                    <div class="input-field col s12 m6">
+                        <input id="entry-titulo" type="text" placeholder="Escribe un título atractivo...">
+                        <label for="entry-titulo" class="active">Título del Artículo</label>
+                    </div>
+                    <div class="input-field col s12 m4">
+                        <input id="entry-fecha" type="text" value="02 de Marzo, 2026">
+                        <label for="entry-fecha" class="active">Fecha</label>
+                    </div>
+                </div>
+                <div class="row" style="margin-bottom: 0;">
+                    <div class="input-field col s12 m6">
+                        <input id="entry-imagen" type="text" placeholder="URL de la imagen de portada...">
+                        <label for="entry-imagen" class="active">Imagen Portada (URL)</label>
+                    </div>
+                    <div class="input-field col s12 m6">
+                        <input id="entry-categoria" type="text" placeholder="Ej: Crítica, Proceso, Reflexión">
+                        <label for="entry-categoria" class="active">Categoría</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="input-field col s12">
+                        <textarea id="entry-resumen" class="materialize-textarea"
+                            placeholder="Un resumen cautivador para la vista previa..."></textarea>
+                        <label for="entry-resumen" class="active">Resumen</label>
+                    </div>
+                </div>
+
+                <!-- Custom Editor -->
+                <div class="col s12">
+                    <div
+                        style="display:flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4px;">
+                        <label
+                            style="font-size: 12px; font-weight: bold; color: var(--color-1); text-transform: uppercase;">Cuerpo
+                            del Artículo</label>
+                    </div>
+                    <div class="toolbar">
+                        <!-- History -->
+                        <div class="toolbar-group">
+                            <label>Edición</label>
+                            <div class="toolbar-actions">
+                                <button type="button" onclick="format('undo')" title="Deshacer"><i
+                                        class="material-icons">undo</i></button>
+                                <button type="button" onclick="format('redo')" title="Rehacer"><i
+                                        class="material-icons">redo</i></button>
+                            </div>
+                        </div>
+                        <!-- Blocks -->
+                        <div class="toolbar-group">
+                            <label>Estructura</label>
+                            <select onchange="format('formatBlock', this.value); this.selectedIndex=0;" title="Bloques">
+                                <option value="" selected disabled>Estilo...</option>
+                                <option value="P">Párrafo</option>
+                                <option value="H1">Título 1</option>
+                                <option value="H2">Título 2</option>
+                                <option value="H3">Título 3</option>
+                                <option value="BLOCKQUOTE">Cita</option>
+                                <option value="PRE">Bloque de Código</option>
+                            </select>
+                        </div>
+                        <!-- Fonts -->
+                        <div class="toolbar-group">
+                            <label>Fuente</label>
+                            <div class="toolbar-actions">
+                                <select onchange="format('fontName', this.value); this.selectedIndex=0;" title="Fuente">
+                                    <option value="" selected disabled>Familia...</option>
+                                    <option value="Arial">Arial</option>
+                                    <option value="Georgia">Georgia</option>
+                                    <option value="Courier New">Monospace</option>
+                                    <option value="'Times New Roman', serif">Times</option>
+                                </select>
+                                <select onchange="format('fontSize', this.value); this.selectedIndex=0;" title="Tamaño">
+                                    <option value="" selected disabled>Tam.</option>
+                                    <option value="1">S</option>
+                                    <option value="3">M</option>
+                                    <option value="5">L</option>
+                                    <option value="7">XL</option>
+                                </select>
+                                <input type="color" onchange="format('foreColor', this.value)" title="Color"
+                                    style="height: 32px; width: 32px; border:1px solid #c0c0c0; padding:0; cursor:pointer; background:white; border-radius: 4px;">
+                            </div>
+                        </div>
+                        <!-- Styles -->
+                        <div class="toolbar-group">
+                            <label>Formato</label>
+                            <div class="toolbar-actions">
+                                <button type="button" onclick="format('bold')" title="Negrita"><i
+                                        class="material-icons">format_bold</i></button>
+                                <button type="button" onclick="format('italic')" title="Cursiva"><i
+                                        class="material-icons">format_italic</i></button>
+                                <button type="button" onclick="format('underline')" title="Subrayado"><i
+                                        class="material-icons">format_underlined</i></button>
+                                <button type="button" onclick="format('strikeThrough')" title="Tachado"><i
+                                        class="material-icons">format_strikethrough</i></button>
+                            </div>
+                        </div>
+                        <!-- Alignment -->
+                        <div class="toolbar-group">
+                            <label>Alineación</label>
+                            <div class="toolbar-actions">
+                                <button type="button" onclick="format('justifyLeft')"><i
+                                        class="material-icons">format_align_left</i></button>
+                                <button type="button" onclick="format('justifyCenter')"><i
+                                        class="material-icons">format_align_center</i></button>
+                                <button type="button" onclick="format('justifyFull')"><i
+                                        class="material-icons">format_align_justify</i></button>
+                            </div>
+                        </div>
+                        <!-- Lists -->
+                        <div class="toolbar-group">
+                            <label>Listas</label>
+                            <div class="toolbar-actions">
+                                <button type="button" onclick="format('insertUnorderedList')"><i
+                                        class="material-icons">format_list_bulleted</i></button>
+                                <button type="button" onclick="format('insertOrderedList')"><i
+                                        class="material-icons">format_list_numbered</i></button>
+                            </div>
+                        </div>
+                        <!-- Media & Specials -->
+                        <div class="toolbar-group">
+                            <label>Insertar</label>
+                            <div class="toolbar-actions">
+                                <button type="button" onclick="openMediaModal('link')" title="Enlace"><i
+                                        class="material-icons">link</i></button>
+                                <button type="button" onclick="openMediaModal('image')" title="Imagen"><i
+                                        class="material-icons">image</i></button>
+                                <button type="button" onclick="openMediaModal('audio')" title="Audio"><i
+                                        class="material-icons">audiotrack</i></button>
+                                <button type="button" onclick="openMediaModal('video')" title="Video"><i
+                                        class="material-icons">videocam</i></button>
+                                <button type="button" onclick="openMediaModal('footnote')" title="Nota pie"><i
+                                        class="material-icons">notification_important</i></button>
+                                <button type="button" onclick="openMediaModal('special')" title="Símbolo"><i
+                                        class="material-icons">text_fields</i></button>
+                                <button type="button" onclick="format('removeFormat')" title="Limpiar Formato"><i
+                                        class="material-icons">format_clear</i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="editor-area" contenteditable="true">
+                        <p>Escribe aquí tu próxima gran obra...</p>
+                    </div>
+                    <div class="editor-footer-info">
+                        <div>
+                            <span id="char-count" style="margin-right: 15px;">0 caracteres</span>
+                            <span id="word-count">0 palabras</span>
+                        </div>
+                        <span id="auto-save-status">Listo</span>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="row" style="margin-top: 35px;">
+                    <div class="col s12 center-align">
+                        <button id="btn-preview" class="btn-large waves-effect waves-light btn-dark btn-tool"><i
+                                class="material-icons left">visibility</i>VISTA PREVIA</button>
+                        <button id="btn-generate" class="btn-large waves-effect waves-light btn-accent btn-tool"><i
+                                class="material-icons left">code</i>GENERAR JSON</button>
+                        <button id="btn-save" class="btn-large waves-effect waves-light btn-dark btn-tool"><i
+                                class="material-icons left">file_download</i>JSON</button>
+                        <button id="btn-download-txt" class="btn-large waves-effect waves-light btn-dark btn-tool"><i
+                                class="material-icons left">file_download</i>TXT</button>
+                        <button id="btn-clear" class="btn-large waves-effect waves-light red darken-3 btn-tool"><i
+                                class="material-icons left">delete_sweep</i>LIMPIAR</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- JSON Output Section -->
+        <div class="row" id="result-section" style="display: none;">
+            <div class="col s12">
+                <div class="main-card">
+                    <h5 style="margin-top: 0; font-size: 1.2rem; font-weight: bold;">Código JSON para Bitácora</h5>
+                    <div id="json-output"></div>
+                    <div style="margin-top: 15px; display: flex; align-items: center; gap: 15px;">
+                        <button id="btn-copy" class="btn waves-effect waves-light btn-dark">
+                            COPIAR CÓDIGO <i class="material-icons right">content_copy</i>
+                        </button>
+                        <span id="copy-status" class="green-text" style="display: none; font-weight: 500;">¡Copiado con
+                            éxito!</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div id="media-modal" class="modal">
+        <div class="modal-content">
+            <h4 id="modal-title">Insertar</h4>
+            <div class="row">
+                <div class="input-field col s12" id="url-container">
+                    <input id="media-url" type="text" placeholder="https://...">
+                    <label for="media-url" class="active">URL del Recurso</label>
+                </div>
+                <div class="input-field col s12" id="extra-container" style="display: none;">
+                    <textarea id="media-extra" class="materialize-textarea"
+                        placeholder="Descripción o contenido..."></textarea>
+                    <label for="media-extra" class="active">Información adicional</label>
+                </div>
+                <div id="special-chars" class="col s12"
+                    style="display: none; padding: 10px; border: 1px dashed #ccc; text-align: center;">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="modal-close waves-effect btn-flat">Cancelar</button>
+            <button id="btn-modal-confirm" class="waves-effect btn">Insertar</button>
+        </div>
+    </div>
+
+    <div id="preview-modal" class="modal modal-fixed-footer">
+        <div class="modal-content">
+            <div class="preview-body-content">
+                <h4 id="prev-title"></h4>
+                <div id="prev-meta" class="grey-text" style="font-size: 0.9rem; margin-bottom: 20px;"></div>
+                <div id="preview-render-area"></div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="modal-close waves-effect btn-flat">Cerrar</button>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+
+    <script>
+        let footnotes = [];
+        let currentMediaType = '';
+
+        $(document).ready(function () {
+            $('.modal').modal();
+            $('select').formSelect();
+
+            loadDraft();
+
+            window.format = function (command, value = null) {
+                document.execCommand(command, false, value);
+                updateCounters();
+                saveDraft();
+                $('#editor-area').focus();
+            };
+
+            $('#editor-area').on('input', function () {
+                updateCounters();
+                saveDraft();
+            });
+
+            function updateCounters() {
+                const text = $('#editor-area').text().trim();
+                const charCount = text.length;
+                const wordCount = text.split(/\s+/).filter(w => w.length > 0).length;
+                $('#char-count').text(`${charCount} caracteres`);
+                $('#word-count').text(`${wordCount} palabras`);
+            }
+
+            window.openMediaModal = function (type) {
+                currentMediaType = type;
+                $('#media-url').val('');
+                $('#media-extra').val('');
+                $('#special-chars').hide();
+                $('#url-container, #extra-container').show();
+
+                if (type === 'link') {
+                    $('#modal-title').text('Insertar Hipervínculo');
+                    $('#extra-container label').text('Texto del enlace');
+                } else if (type === 'image') {
+                    $('#modal-title').text('Insertar Imagen');
+                    $('#extra-container').hide();
+                } else if (type === 'audio') {
+                    $('#modal-title').text('Insertar Audio (MP3)');
+                    $('#extra-container').hide();
+                } else if (type === 'video') {
+                    $('#modal-title').text('Insertar Video (URL)');
+                    $('#extra-container').hide();
+                } else if (type === 'footnote') {
+                    $('#modal-title').text('Añadir Nota al Pie');
+                    $('#url-container').hide();
+                    $('#extra-container label').text('Contenido de la nota');
+                } else if (type === 'special') {
+                    $('#modal-title').text('Símbolos Especiales');
+                    $('#url-container, #extra-container').hide();
+                    $('#special-chars').show().empty();
+                    const group = ['©', '®', '™', '—', '«', '»', '¿', '¡', '†', '‡', '•', '∞', '≈', '≠', '≤', '≥', 'Δ', 'Ω', 'μ', 'π'];
+                    group.forEach(c => {
+                        $('<button class="btn-flat char-btn">' + c + '</button>')
+                            .on('click', function () { insertHTML(c); $('#media-modal').modal('close'); })
+                            .appendTo('#special-chars');
+                    });
+                }
+
+                $('#media-modal').modal('open');
+            };
+
+            $('#btn-modal-confirm').on('click', function () {
+                const url = $('#media-url').val();
+                let extra = $('#media-extra').val();
+
+                if (currentMediaType === 'link') {
+                    insertHTML(`<a href="${url}" target="_blank">${extra || url}</a>`);
+                } else if (currentMediaType === 'image') {
+                    insertHTML(`<div class="center-align" style="margin:20px 0;"><img src="${url}" style="max-width: 100%; border-radius: 4px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);" alt="Imagen"></div><p></p>`);
+                } else if (currentMediaType === 'audio') {
+                    insertHTML(`<div class="audio-box" style="margin:15px 0;"><audio controls style="width: 100%;"><source src="${url}" type="audio/mpeg">Tu navegador no soporta audio.</audio></div><p></p>`);
+                } else if (currentMediaType === 'video') {
+                    if (url.includes('youtube') || url.includes('youtu.be')) {
+                        const id = url.split('v=')[1]?.split('&')[0] || url.split('/').pop();
+                        insertHTML(`<div class="video-container" style="margin:20px 0; position:relative; padding-bottom:56.25%; height:0; overflow:hidden;"><iframe src="https://www.youtube.com/embed/${id}" style="position:absolute; top:0; left:0; width:100%; height:100%;" frameborder="0" allowfullscreen></iframe></div><p></p>`);
+                    } else {
+                        insertHTML(`<div class="video-box" style="margin:20px 0;"><video controls style="width: 100%; border-radius:4px;"><source src="${url}" type="video/mp4"></video></div><p></p>`);
+                    }
+                } else if (currentMediaType === 'footnote') {
+                    const idx = footnotes.length + 1;
+                    footnotes.push(extra);
+                    insertHTML(`<sup title="${extra}" style="color: var(--accent); cursor: help; font-weight: bold;">[${idx}]</sup>`);
+                }
+
+                $('#media-modal').modal('close');
+                updateCounters();
+                saveDraft();
+                $('#editor-area').focus();
+            });
+
+            function insertHTML(html) {
+                document.execCommand('insertHTML', false, html);
+            }
+
+            // Preview logic
+            $('#btn-preview').on('click', function () {
+                const draft = buildJSONObject();
+                $('#prev-title').text(draft.titulo || 'Artículo sin título');
+                $('#prev-meta').html(`<b>${draft.fecha}</b> | Categoría: <span>${draft.categoria || 'Sin categoría'}</span>`);
+                $('#preview-render-area').html(draft.contenidoFull);
+                $('#preview-modal').modal('open');
+            });
+
+            // Cleanup logic
+            $('#btn-clear').on('click', function () {
+                if (confirm('¿Estás seguro de que deseas borrar TODO? Perderás el borrador actual.')) {
+                    $('#entry-id').val('25');
+                    $('#entry-titulo, #entry-imagen, #entry-categoria, #entry-resumen').val('');
+                    $('#editor-area').html('<p>Escribe aquí tu próxima gran obra...</p>');
+                    $('#json-output').empty();
+                    $('#result-section').hide();
+                    footnotes = [];
+                    localStorage.removeItem('blog_draft');
+                    updateCounters();
+                    M.toast({ html: 'Editor limpio' });
+                }
+            });
+
+            $('#btn-generate').on('click', function () {
+                const result = buildJSONObject();
+                $('#json-output').text(JSON.stringify(result, null, 4));
+                $('#result-section').fadeIn();
+                saveDraft();
+            });
+
+            $('#btn-copy').on('click', function () {
+                const text = $('#json-output').text();
+                navigator.clipboard.writeText(text).then(() => {
+                    $('#copy-status').fadeIn().delay(2000).fadeOut();
+                });
+            });
+
+            $('#btn-save').on('click', function () {
+                const data = buildJSONObject();
+                const blob = new Blob([JSON.stringify(data, null, 4)], { type: 'application/json' });
+                download(blob, `post_${data.id || 'new'}.json`);
+            });
+
+            $('#btn-download-txt').on('click', function () {
+                const data = buildJSONObject();
+                const content = `TÍTULO: ${data.titulo}\nFECHA: ${data.fecha}\nCATEGORÍA: ${data.categoria}\n\nRESUMEN: ${data.resumen}\n\nCONTENIDO HTML:\n${data.contenidoFull}`;
+                const blob = new Blob([content], { type: 'text/plain' });
+                download(blob, `borrador_${data.id || 'new'}.txt`);
+            });
+
+            function buildJSONObject() {
+                // Gather footnotes
+                let contentHTML = $('#editor-area').html();
+                if (footnotes.length > 0) {
+                    let footnoteList = '<hr><ol class="footnotes" style="font-size: 0.85rem; color: #666; margin-top: 30px;">';
+                    footnotes.forEach(note => {
+                        footnoteList += `<li>${note}</li>`;
+                    });
+                    footnoteList += '</ol>';
+                    contentHTML += footnoteList;
+                }
+
+                return {
+                    id: parseInt($('#entry-id').val()),
+                    titulo: $('#entry-titulo').val(),
+                    fecha: $('#entry-fecha').val(),
+                    resumen: $('#entry-resumen').val(),
+                    contenidoFull: contentHTML,
+                    imagen: $('#entry-imagen').val(),
+                    categoria: $('#entry-categoria').val()
+                };
+            }
+
+            function download(blob, filename) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url; a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }
+
+            // Persistence
+            function saveDraft() {
+                const draft = {
+                    id: $('#entry-id').val(),
+                    titulo: $('#entry-titulo').val(),
+                    fecha: $('#entry-fecha').val(),
+                    imagen: $('#entry-imagen').val(),
+                    categoria: $('#entry-categoria').val(),
+                    resumen: $('#entry-resumen').val(),
+                    content: $('#editor-area').html(),
+                    footnotes: footnotes
+                };
+                localStorage.setItem('blog_draft', JSON.stringify(draft));
+                $('#auto-save-status').text('Borrador guardado');
+                setTimeout(() => $('#auto-save-status').text('Listo'), 3000);
+            }
+
+            function loadDraft() {
+                const saved = localStorage.getItem('blog_draft');
+                if (saved) {
+                    const draft = JSON.parse(saved);
+                    $('#entry-id').val(draft.id);
+                    $('#entry-titulo').val(draft.titulo);
+                    $('#entry-fecha').val(draft.fecha);
+                    $('#entry-imagen').val(draft.imagen);
+                    $('#entry-categoria').val(draft.categoria);
+                    $('#entry-resumen').val(draft.resumen);
+                    $('#editor-area').html(draft.content || '<p>Escribe aquí tu próxima gran obra...</p>');
+                    footnotes = draft.footnotes || [];
+                    M.updateTextFields();
+                    updateCounters();
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

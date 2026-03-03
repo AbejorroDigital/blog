@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Personal - Escritor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <link rel="icon" href="assets/ui/LOGOTIPO%20ABEJORRO%20DIGITAL.ico" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-wrapper container">
+            <a href="index.html" class="brand-logo">
+                <img src="assets/ui/LOGOTIPO%20ABEJORRO%20DIGITAL.png" alt="Abejorro Digital">
+                <span class="brand-text hide-on-small-only">Abejorro Digital</span>
+            </a>
+            <ul id="nav-mobile" class="right hide-on-med-and-down">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="portafolio.html">Portafolio</a></li>
+            </ul>
+        </div>
+
+    </nav>
+    </div>
+
+    <main class="container">
+        <section id="seccion-blog">
+            <h3 class="center-align">Bitácora</h3>
+            <div id="contenedor-blog" class="row">
+            </div>
+        </section>
+    </main>
+
+    <div id="modal-lectura" class="modal modal-fixed-footer">
+        <div class="modal-content">
+            <h4 id="modal-titulo"></h4>
+            <p id="modal-fecha" class="grey-text"></p>
+            <div id="modal-cuerpo"></div>
+        </div>
+        <div class="modal-footer">
+            <a href="#!" class="modal-close waves-effect waves-green btn-flat">Cerrar</a>
+        </div>
+    </div>
+
+    <div class="row center-align" id="seccion-ver-mas">
+        <button id="btn-cargar-mas" class="btn-large waves-effect waves-light btn-cargar-mas">
+            Cargar más artículos <i class="material-icons right">add</i>
+        </button>
+    </div>
+
+    <footer class="page-footer">
+        <div class="container center">
+            © 2026 Abejorro Digital
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+    <script src="js/modal.js"></script>
+
+</body>
+
+</html>

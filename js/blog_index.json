@@ -1,0 +1,26 @@
+[
+    {
+        "id": 1,
+        "titulo": "Biohumanismo: El Imperativo de una Tecnología Orgánica",
+        "fecha": "2 de marzo, 2026",
+        "resumen": "Entender el diseño como un acto de cultivo transforma nuestra relación con lo digital.",
+        "imagen": "assets/posts/Biohumanismo.png",
+        "categoria": "filosofia"
+    },
+    {
+        "id": 2,
+        "titulo": "Galaxias nómadas: El misterio de las enanas aisladas en el Grupo Local",
+        "fecha": "3 de marzo, 2026",
+        "resumen": "Tradicionalmente, se pensaba que si una galaxia enana estaba «apagada» (sin gas para crear nuevas estrellas), era porque en algún momento de su historia pasó muy cerca de la Vía Láctea o Andrómeda. Eso ha cambiado.",
+        "imagen": "https://images.unsplash.com/photo-1502134249126-9f3755a50d78?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+        "categoria": "Astronomía"
+    },
+    {
+        "id": 3,
+        "titulo": "Se Lee Más Poesía, Pero Se Vende Menos",
+        "fecha": "3 de marzo, 2026",
+        "resumen": "La afirmación «se lee más poesía, pero se vende menos» refleja una realidad compleja y multifacética en el ámbito literario contemporáneo, quizá no tan cierta en realidad, pero ha sido la creencia común.",
+        "imagen": "https://plus.unsplash.com/premium_photo-1758646999132-a54fcd6d4ac6?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+        "categoria": "editorial"
+    }
+]
