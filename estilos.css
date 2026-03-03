@@ -343,8 +343,137 @@ nav {
 #seccion-blog h3 {
     color: var(--color-1);
     font-weight: 700;
-    margin-bottom: 40px;
+    margin-bottom: 20px;
 }
+
+/* =========================================
+   BUSCADOR DEL BLOG
+   ========================================= */
+
+.blog-search-wrapper {
+    max-width: 580px;
+    margin: 0 auto 40px;
+}
+
+.blog-search-inner {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    background-color: var(--color-5);
+    border: 2px solid var(--color-3);
+    border-radius: 50px;
+    padding: 0 18px;
+    transition: var(--transition-base);
+    box-shadow: var(--shadow-sm);
+}
+
+.blog-search-inner:focus-within {
+    border-color: var(--color-2);
+    box-shadow: 0 4px 16px rgba(242, 125, 38, 0.15);
+}
+
+.blog-search-icon {
+    color: var(--color-4);
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    transition: color 0.3s;
+    user-select: none;
+}
+
+.blog-search-inner:focus-within .blog-search-icon {
+    color: var(--color-2);
+}
+
+.blog-search-input {
+    flex: 1;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.9rem;
+    color: var(--color-1);
+    padding: 12px 10px !important;
+    margin: 0 !important;
+    height: auto !important;
+}
+
+.blog-search-input::placeholder {
+    color: var(--color-4);
+    font-style: italic;
+}
+
+.blog-search-clear {
+    background: none;
+    border: none;
+    padding: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-4);
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    opacity: 0;
+    transform: scale(0.7);
+    transition: var(--transition-base);
+    pointer-events: none;
+}
+
+.blog-search-clear.visible {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: all;
+}
+
+.blog-search-clear:hover {
+    background-color: var(--color-3);
+    color: var(--color-1);
+}
+
+.blog-search-clear i {
+    font-size: 1.1rem;
+}
+
+.blog-search-info {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--color-4);
+    margin: 8px 0 0 !important;
+    min-height: 1.2em;
+    transition: opacity 0.3s;
+    font-style: italic;
+}
+
+/* Tarjeta de blog oculta durante búsqueda */
+.blog-card-hidden {
+    display: none !important;
+}
+
+/* Mensaje de "sin resultados" */
+#blog-no-resultados {
+    display: none;
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--color-4);
+    width: 100%;
+}
+
+#blog-no-resultados i {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 12px;
+    color: var(--color-3);
+}
+
+#blog-no-resultados p {
+    font-size: 1rem;
+    margin: 0;
+}
+
+
 
 .card {
     display: flex;

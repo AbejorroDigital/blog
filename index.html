@@ -32,6 +32,20 @@
     <main class="container">
         <section id="seccion-blog">
             <h3 class="center-align">Bitácora</h3>
+
+            <div class="blog-search-wrapper">
+                <div class="blog-search-inner">
+                    <i class="material-icons blog-search-icon">search</i>
+                    <input type="text" id="blog-buscador" class="blog-search-input"
+                        placeholder="Buscar artículos por título, categoría o resumen…" autocomplete="off">
+                    <button id="blog-search-clear" class="blog-search-clear" title="Limpiar búsqueda"
+                        aria-label="Limpiar búsqueda">
+                        <i class="material-icons">close</i>
+                    </button>
+                </div>
+                <p id="blog-search-info" class="blog-search-info"></p>
+            </div>
+
             <div id="contenedor-blog" class="row">
             </div>
         </section>

@@ -98,4 +98,68 @@ $(document).ready(function () {
 
     // INICIO: Llamada inicial para traer los datos
     obtenerEntradas();
+
+    // 5. BUSCADOR EN TIEMPO REAL
+    // Inyectamos el nodo "sin resultados" en el contenedor
+    $('#contenedor-blog').after('<div id="blog-no-resultados"><i class="material-icons">search_off</i><p>No se encontraron artículos con ese criterio.</p></div>');
+
+    $('#blog-buscador').on('input', function () {
+        const query = $(this).val().trim().toLowerCase();
+
+        // Botón de limpiar
+        if (query.length > 0) {
+            $('#blog-search-clear').addClass('visible');
+        } else {
+            $('#blog-search-clear').removeClass('visible');
+        }
+
+        filtrarTarjetas(query);
+    });
+
+    $('#blog-search-clear').on('click', function () {
+        $('#blog-buscador').val('').trigger('input').focus();
+    });
+
+    function filtrarTarjetas(query) {
+        const $tarjetas = $('#contenedor-blog .col');
+        const $info = $('#blog-search-info');
+        const $noResultados = $('#blog-no-resultados');
+
+        if (query === '') {
+            // Sin búsqueda activa: mostrar todo
+            $tarjetas.removeClass('blog-card-hidden');
+            $info.text('');
+            $noResultados.hide();
+            $('#seccion-ver-mas').show();
+            // Restaurar visibilidad del botón "ver más" según estado real
+            if (postsMostrados >= entradasOrdenadas.length) {
+                $('#seccion-ver-mas').hide();
+            }
+            return;
+        }
+
+        // Ocultar "cargar más" mientras se busca
+        $('#seccion-ver-mas').hide();
+
+        let visibles = 0;
+        $tarjetas.each(function () {
+            const titulo = $(this).find('.blog-card-title').text().toLowerCase();
+            const resumen = $(this).find('.blog-card-summary').text().toLowerCase();
+            const categoria = $(this).find('.card-title').text().toLowerCase();
+            const coincide = titulo.includes(query) || resumen.includes(query) || categoria.includes(query);
+
+            $(this).toggleClass('blog-card-hidden', !coincide);
+            if (coincide) visibles++;
+        });
+
+        // Mensaje informativo
+        const total = $tarjetas.length;
+        if (visibles === 0) {
+            $info.text('');
+            $noResultados.show();
+        } else {
+            $noResultados.hide();
+            $info.text(`${visibles} de ${total} artículo${visibles !== 1 ? 's' : ''} encontrado${visibles !== 1 ? 's' : ''}`);
+        }
+    }
 });
