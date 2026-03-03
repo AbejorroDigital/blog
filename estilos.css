@@ -745,6 +745,34 @@ nav {
         width: 250px;
         height: 250px;
     }
+
+    /* Adaptación del menú para que quepa todo sin ocultarse */
+    nav .nav-wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .brand-logo {
+        position: relative !important;
+        left: auto !important;
+        transform: none !important;
+    }
+
+    .brand-text {
+        font-size: 1.1rem;
+        /* reducimos un poco el texto en móvil para que quepan los enlaces */
+    }
+
+    nav ul {
+        display: flex;
+    }
+
+    nav ul li a {
+        padding: 0 10px;
+        /* enlaces más compactos */
+        font-size: 0.9rem;
+    }
 }
 
 @media (max-width: 600px) {
