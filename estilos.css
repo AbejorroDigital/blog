@@ -466,6 +466,23 @@ nav {
     font-weight: 700;
 }
 
+/* Modal de lectura de posts: mayor aprovechamiento del espacio vertical */
+#modal-lectura {
+    max-height: 90% !important;
+    top: 5% !important;
+    width: 92% !important;
+    max-width: 720px !important;
+}
+
+/* Título dentro del modal: más compacto (≈ mitad del default de Materialize) */
+#modal-lectura h4 {
+    font-size: 1.1rem !important;
+    line-height: 1.4 !important;
+    margin-top: 0 !important;
+    margin-bottom: 0.5rem !important;
+    font-weight: 800 !important;
+}
+
 /* =========================================
    ESTILOS DEL EDITOR
    ========================================= */
